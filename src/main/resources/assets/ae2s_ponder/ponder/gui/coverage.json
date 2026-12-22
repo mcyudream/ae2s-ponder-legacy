@@ -1,6 +1,6 @@
 {
-  "ae2s": "1.1.0",
-  "runtime_sha256": "1f15fcda479f6b6a15e0640e0bf0f8a86e88c08c2bbd20e63b4145ea7e5efe26",
+  "ae2s": "1.2.6",
+  "runtime_sha256": "fcbac8727c19411100ab8c14755119b7c61a0b678c2e6f777da848718019815d",
   "native_screens": [
     "ae2.client.gui.implementations.GuiAdvancedIOBus",
     "ae2.client.gui.implementations.GuiAdvancedMemoryCard",
@@ -79,12 +79,16 @@
     "ae2.client.gui.me.requester.GuiRequesterTerm",
     "ae2.client.gui.pattern.GuiCraftingPattern",
     "ae2.client.gui.pattern.GuiProcessingPattern",
+    "ae2.client.gui.starmap.GuiStarmap",
     "ae2.client.gui.widgets.GuiNumberEntryButtonSettings"
   ],
   "implementation_bases": {
     "ae2.client.gui.implementations.GuiUpgradeable": "Shared implementation; concrete variants have their own lessons.",
     "ae2.client.gui.implementations.GuiSpecialStorageBus": "Shared implementation; concrete variants have their own lessons.",
     "ae2.client.gui.implementations.GuiSpecialExportBus": "Shared implementation; concrete variants have their own lessons."
+  },
+  "unsupported_screens": {
+    "ae2.client.gui.starmap.GuiStarmap": "Uses a display-pixel camera and custom panels rather than AEBaseGui semantic targets."
   },
   "lessons": [
     {
@@ -2215,6 +2219,7 @@
         "useExternalSearchRadio",
         "rememberCheckbox",
         "autoFocusCheckbox",
+        "searchHistoryCheckbox",
         "syncWithExternalCheckbox",
         "clearExternalCheckbox"
       ],
@@ -2314,6 +2319,7 @@
         "inventory",
         "previousProviderPage",
         "nextProviderPage",
+        "matchAmount",
         "replace",
         "clone",
         "clear",

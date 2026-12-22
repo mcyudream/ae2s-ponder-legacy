@@ -1,4 +1,4 @@
-"""Authored AE2S 1.1.0 GUI operations. Layouts are resolved separately from the pinned jar.
+"""Authored AE2S GUI operations. Layouts are resolved separately from the pinned jar.
 
 One lesson per distinct operation; wireless/block/part aliases share a lesson when controls agree.
 Strings are original explanations. No upstream artwork is copied into the addon.

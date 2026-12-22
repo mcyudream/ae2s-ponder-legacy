@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Original AE2S 1.1.0 GUI lessons shared by scene clips, guide cards and live W guidance."""
+"""Original AE2S GUI lessons shared by scene clips, guide cards and live W guidance."""
 import argparse
 import json
 from pathlib import Path
@@ -7,6 +7,10 @@ from gui_catalog import CATALOG, LEGACY
 from gui_layouts import Layouts, BASE_CLASSES, target_geometry
 
 ASSETS = Path(__file__).resolve().parents[1] / 'src/main/resources/assets/ae2s_ponder'
+UNSUPPORTED_SCREENS = {
+    'ae2.client.gui.starmap.GuiStarmap':
+        'Uses a display-pixel camera and custom panels rather than AEBaseGui semantic targets.',
+}
 LANG_MARKER = '# Generated GUI lessons (tools/generate-guis.py)'
 LESSONS = {}
 TRANSLATIONS = {'en_us': {}, 'zh_cn': {}}
@@ -210,11 +214,15 @@ def expanded():
                          category=source['category'],scene=source['scene'],components=source['components'],
                          widgets=list(style.get('widgets',{})),host=source.get('host','')))
     covered={r['screen'] for r in rows}
-    missing=set(layouts.concrete_screens())-covered
-    if missing:raise ValueError('Native GUI without an authored lesson: '+repr(sorted(missing)))
+    screens = set(layouts.concrete_screens())
+    excluded = set(UNSUPPORTED_SCREENS)
+    if covered & excluded or excluded - screens:
+        raise ValueError('Stale or covered native GUI exclusions: '+repr(sorted((covered & excluded) | (excluded - screens))))
+    if covered != screens - excluded:
+        raise ValueError('Native GUI coverage mismatch: '+repr(sorted(covered ^ (screens - excluded))))
     for row in rows:row['subject']=layouts.subject(row['components'][0])
-    return dict(ae2s='1.1.0',runtime_sha256=layouts.sha256,native_screens=layouts.concrete_screens(),
-                implementation_bases=BASE_CLASSES,lessons=rows)
+    return dict(ae2s=layouts.version,runtime_sha256=layouts.sha256,native_screens=sorted(screens),
+                implementation_bases=BASE_CLASSES,unsupported_screens=UNSUPPORTED_SCREENS,lessons=rows)
 
 
 def main():

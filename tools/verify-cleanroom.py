@@ -152,10 +152,10 @@ def main():
     mods.mkdir(parents=True)
     identity = json.loads((PROJECT / "legacy-identity.json").read_text())
     addon_version = identity["release_tag"].removeprefix("v")
-    jars = [PROJECT / "build/libs" / f"{identity['modid']}-{addon_version}.jar",
-            PROJECT / "libs/AppliedEnergistics2-Supergiant-1.1.0.jar",
-            PROJECT / "build/dev/ae2s-ponder-verification-srg.jar"]
     lock = json.loads((PROJECT / "dependency-lock.json").read_text())
+    jars = [PROJECT / "build/libs" / f"{identity['modid']}-{addon_version}.jar",
+            PROJECT / "libs" / lock["ae2s"]["runtime"]["file"],
+            PROJECT / "build/dev/ae2s-ponder-verification-srg.jar"]
     if digest(jars[1], "sha256") != lock["ae2s"]["runtime"]["sha256"]:
         raise ValueError("AE2S installation jar differs from the official pinned artifact")
     if args.with_ponder:

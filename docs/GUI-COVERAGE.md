@@ -1,6 +1,6 @@
-# AE2S 1.1.0 GUI 覆盖清单
+# AE2S 1.2.6 GUI 覆盖清单
 
-本目录包含 **84 套操作教程、78 种原生界面类型**。共用实现基类 `GuiUpgradeable`、`GuiSpecialExportBus`、`GuiSpecialStorageBus` 不作为玩家独立入口重复计数。多个设备共用同一 Java 界面时，通过实际宿主和当前编码模式匹配教程。
+本目录包含 **84 套操作教程、78 种原生界面类型**。新增第 79 种原生界面 `GuiStarmap` 使用独立像素相机与面板，记为未覆盖。共用实现基类 `GuiUpgradeable`、`GuiSpecialExportBus`、`GuiSpecialStorageBus` 不作为玩家独立入口重复计数。多个设备共用同一 Java 界面时，通过实际宿主和当前编码模式匹配教程。
 
 每套定义都用于 GUI 独立演示、W 实机引导、独立 Markdown 页面和时间轴动画。所有页面加入教程索引，并关联原生物品。控件或槽位只有在当前原生界面可用时才显示高亮；不会伪造已禁用或不存在的配置项。
 
@@ -118,7 +118,7 @@
 
 ## 可复现检查
 
-`tools/gui_catalog.py` 保存原创操作文案。`tools/gui_layouts.py` 读取 dependency-lock.json 固定的 AE2S 1.1.0 生产 jar，扫描实际界面继承关系并解析原生 JSON 布局。`ponder/gui/coverage.json` 记录实际 jar SHA-256、界面清单和教程映射。
+`tools/gui_catalog.py` 保存原创操作文案。`tools/gui_layouts.py` 读取 dependency-lock.json 固定的 AE2S 生产 jar，扫描实际界面继承关系并解析原生 JSON 布局。`ponder/gui/coverage.json` 记录实际 jar SHA-256、界面清单、教程映射和未覆盖原因。
 
 ```bash
 python3 tools/generate-guis.py
@@ -127,4 +127,4 @@ python3 tools/generate-guides.py
 python3 tools/verify-assets.py
 ```
 
-升级 AE2S 后如果出现尚未编写教程的新原生界面，生成器会报错。每次运行验收还检查物品注册、纹理解码、样式加载、双语文案、演示跳转，以及选定原生机器／部件／物品窗口的 W 与输入焦点行为。
+升级 AE2S 后如果出现既没有教程、又没有明确登记为未覆盖的新原生界面，生成器会报错。每次运行验收还检查物品注册、纹理解码、样式加载、双语文案、演示跳转，以及选定原生机器／部件／物品窗口的 W 与输入焦点行为。

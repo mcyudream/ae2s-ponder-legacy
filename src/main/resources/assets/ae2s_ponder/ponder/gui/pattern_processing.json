@@ -55,10 +55,10 @@
     },
     "widget.encodePattern": {
       "type": "button",
-      "x": 195,
-      "y": 115,
-      "width": 16,
-      "height": 16,
+      "x": 189,
+      "y": 120,
+      "width": 12,
+      "height": 12,
       "label": "@ae2s_ponder.gui.pattern_processing.target.widget.encodePattern",
       "item": "",
       "count": 0

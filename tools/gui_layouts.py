@@ -48,7 +48,9 @@ def class_info(data):
 
 class Layouts:
     def __init__(self):
-        lock = json.loads((ROOT / 'dependency-lock.json').read_text())['ae2s']['runtime']
+        ae2s = json.loads((ROOT / 'dependency-lock.json').read_text())['ae2s']
+        self.version = ae2s['version']
+        lock = ae2s['runtime']
         jar = ROOT / 'libs' / lock['file']
         if hashlib.sha256(jar.read_bytes()).hexdigest() != lock['sha256']:
             raise ValueError('GUI catalog requires the pinned AE2S runtime jar')

@@ -47,9 +47,9 @@
 | Ponder Legacy | CraftTweaker 4.1.20.698 | 附属自行依赖 Ponder；不要把开发 API jar 当运行库 |
 | Hostile Neural Networks Legacy | Cleanroom / Java 要求写入描述 | Ponder Legacy；JEI 用于配方查询 |
 | Powah Legacy | Cleanroom / Java 要求写入描述 | Ponder Legacy；目前没有 energizing JEI 页面 |
-| AE2S Ponder Legacy | **AE2S / Supergiant 1.1.0**，实际 loader ID `ae2` | Ponder Legacy；没有 Ponder 时正常启动但不显示教程 |
+| AE2S Ponder Legacy 0.4.1 | **AE2S / Supergiant 1.2.6**，实际 loader ID `ae2` | Ponder Legacy 1.7.1 或更新版本；没有 Ponder 时正常启动但不显示教程 |
 
-平台关系必须选择实际的 Legacy / AE2S 项目 ID，并检查其 1.12.2 文件；不能链接现代同名项目、原版 AE2 或 AE2UEL 代替 AE2S。附属安装 Ponder 时，CraftTweaker 由 Ponder 的必需关系传递安装；手工安装时也须提供它。
+平台关系必须选择实际的 Legacy / AE2S 项目 ID，并检查其 1.12.2 文件；不能链接现代同名项目、原版 AE2 或 AE2UEL 代替 AE2S。可选 Ponder 的额外前置以所选 Ponder 版本为准；本附属使用 Ponder Legacy 1.7.1 验收时不需要 CraftTweaker。
 
 ## GitHub CI 后续自动发布
 

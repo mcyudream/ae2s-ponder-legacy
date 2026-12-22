@@ -1,5 +1,6 @@
 package dev.yudream.ae2sponder.compat;
 
+import ae2.api.stacks.AEKeyType;
 import ae2.client.gui.Icon;
 import ae2.client.gui.style.*;
 import ae2.client.gui.widgets.AE2Button;
@@ -269,7 +270,16 @@ public final class AE2SGuiDemoRenderer {
                 }
             }
             case "keytypes" -> {
-                for(int i=0;i<2;i++){icon("SLOT_BACKGROUND",x,y+i*24,18,18);item(new GuiTutorial.Stack(i==0?"minecraft:iron_ingot":"minecraft:water_bucket",1),x+1,y+1+i*24);text(I18n.format(i==0?"gui.ae2.Items":"gui.ae2.Fluids"),x+25,y+5+i*24,100,0xff404040);}
+                int rowY = y;
+                for (var type : List.of(AEKeyType.items(), AEKeyType.fluids())) {
+                    var description = type.getDescription();
+                    var checkbox = new AECheckbox(x, rowY,
+                        24 + mc.fontRenderer.getStringWidth(description.getFormattedText()), AECheckbox.SIZE,
+                        style, description);
+                    checkbox.setSelected(true);
+                    checkbox.drawButton(mc, -10000, -10000, 0);
+                    rowY += AECheckbox.SIZE + 6;
+                }
             }
             default -> {
                 String icon=ICONS_OVERRIDES.getOrDefault(id,w.icon);

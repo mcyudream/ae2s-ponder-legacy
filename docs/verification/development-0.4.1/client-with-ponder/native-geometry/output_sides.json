@@ -1,0 +1,79 @@
+{
+  "screen": "ae2.client.gui.implementations.GuiOutputSides",
+  "width": 93,
+  "height": 92,
+  "widgets": {
+    "returnToParent": {
+      "kind": "TabButton",
+      "bounds": [
+        69,
+        -5,
+        20,
+        20
+      ]
+    },
+    "clear": {
+      "kind": "ActionButton",
+      "bounds": [
+        78,
+        72,
+        8,
+        8
+      ]
+    },
+    "side_top": {
+      "kind": "OutputSideSelectionButton",
+      "bounds": [
+        38,
+        16,
+        16,
+        16
+      ]
+    },
+    "side_left": {
+      "kind": "OutputSideSelectionButton",
+      "bounds": [
+        58,
+        38,
+        16,
+        16
+      ]
+    },
+    "side_front": {
+      "kind": "OutputSideSelectionButton",
+      "bounds": [
+        38,
+        38,
+        16,
+        16
+      ]
+    },
+    "side_right": {
+      "kind": "OutputSideSelectionButton",
+      "bounds": [
+        18,
+        38,
+        16,
+        16
+      ]
+    },
+    "side_bottom": {
+      "kind": "OutputSideSelectionButton",
+      "bounds": [
+        38,
+        60,
+        16,
+        16
+      ]
+    },
+    "side_back": {
+      "kind": "OutputSideSelectionButton",
+      "bounds": [
+        58,
+        60,
+        16,
+        16
+      ]
+    }
+  }
+}

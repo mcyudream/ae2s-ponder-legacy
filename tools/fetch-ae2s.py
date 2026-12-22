@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download the pinned official AE2S development artifact and verify SHA-256."""
+"""Download the pinned official AE2S artifact and verify SHA-256."""
 import argparse
 import hashlib
 import json
@@ -22,7 +22,7 @@ def valid(path):
 
 if not valid(target):
     # Optional local cache, never an unchecked substitute for the pinned official jar.
-    cache = Path(os.environ.get("AE2S_CACHE", str(root.parents[1] / ".dev/ae2s-1.1.0"))) / artifact["file"]
+    cache = Path(os.environ.get("AE2S_CACHE", str(root.parents[1] / ".dev" / f"ae2s-{lock['ae2s']['version']}"))) / artifact["file"]
     if valid(cache):
         shutil.copyfile(cache, target)
     else:

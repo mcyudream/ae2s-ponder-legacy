@@ -17,19 +17,20 @@
     }
   },
   "ae2s": {
+    "version": "1.2.6",
+    "source_commit": "f7163ec20ca9c02787bae5dd899896a3a5f355cf",
     "modid": "ae2",
-    "version": "1.1.0",
-    "release": "https://github.com/FormlessDragon/Applied-Energistics-2-Supergiant/releases/tag/v1.1.0",
     "identity": "https://www.mcmod.cn/class/28382.html",
-    "dev": {
-      "file": "AppliedEnergistics2-Supergiant-1.1.0-dev.jar",
-      "url": "https://github.com/FormlessDragon/Applied-Energistics-2-Supergiant/releases/download/v1.1.0/AppliedEnergistics2-Supergiant-1.1.0-dev.jar",
-      "sha256": "71e1bc6873840bf94b792ee6bbfc1d0ccdc41d734d2e134d9707955778970524"
-    },
+    "release": "https://github.com/FormlessDragon/Applied-Energistics-2-Supergiant/releases/tag/v1.2.6",
     "runtime": {
-      "file": "AppliedEnergistics2-Supergiant-1.1.0.jar",
-      "url": "https://github.com/FormlessDragon/Applied-Energistics-2-Supergiant/releases/download/v1.1.0/AppliedEnergistics2-Supergiant-1.1.0.jar",
-      "sha256": "1f15fcda479f6b6a15e0640e0bf0f8a86e88c08c2bbd20e63b4145ea7e5efe26"
+      "file": "AppliedEnergistics2-Supergiant-1.2.6.jar",
+      "url": "https://github.com/FormlessDragon/Applied-Energistics-2-Supergiant/releases/download/v1.2.6/AppliedEnergistics2-Supergiant-1.2.6.jar",
+      "sha256": "fcbac8727c19411100ab8c14755119b7c61a0b678c2e6f777da848718019815d"
+    },
+    "dev": {
+      "file": "AppliedEnergistics2-Supergiant-1.2.6-dev.jar",
+      "url": "https://github.com/FormlessDragon/Applied-Energistics-2-Supergiant/releases/download/v1.2.6/AppliedEnergistics2-Supergiant-1.2.6-dev.jar",
+      "sha256": "be0ed3d9608570c28a7158f817521a6b2c40c4afa6cec485a894b8949a1926e6"
     }
   },
   "cleanroom_userdev": "0.7.14-alpha",

@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "scenario": "full",
+  "cleanroom": "0.4.0",
+  "java": "25.0.5",
+  "artifacts": "installation",
+  "ae2s": "1.2.6",
+  "ponder": false,
+  "addonEnabled": false,
+  "checks": [
+    "Pattern modifier and renamer @GuiSync flags remain private and accept VarHandle writes",
+    "Actual Cleanroom 0.4.0 matches the configured verification baseline",
+    "Dedicated server reached FMLServerStarted with AE2S and tutorial addon installed",
+    "Ponder present: false"
+  ]
+}

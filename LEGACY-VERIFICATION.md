@@ -1,6 +1,29 @@
 # AE2S Ponder Legacy 安装包验收
 
-## 0.4.0 发行验收（完整 GUI 覆盖与布局适配）
+## 0.4.1 本地验收（AE2S 1.2.6）
+
+日期：2026-12-22。Minecraft 1.12.2 / **Cleanroom 0.4.0 正式版（无 -alpha）** / Java 25.0.5。
+正式安装包 `ae2s-ponder-legacy-0.4.1.jar`，SHA-256：`433c56e3a33394ec3acb93d88628e487b697eee051ff50fc3748d1776d507209`。
+使用官方 AE2S 1.2.6 安装包；可选组合独立安装 Ponder Legacy 1.7.1，不安装 CraftTweaker。4 项单元测试通过。
+
+| 组合 | 结果 | 检查项 |
+| --- | --- | ---: |
+| 客户端，有 Ponder | PASS | 11005 |
+| 客户端，无 Ponder | PASS | 6 |
+| 专用服务器，有 Ponder | PASS | 4 |
+| 专用服务器，无 Ponder | PASS | 4 |
+
+全量重跑 108 个动画、109 篇双语教程与 84 套 GUI 演示。重新实测原生样板修改器打开及 W 引导，
+保存 61 个原生界面的控件几何；资源类型选择演示通过中英渲染和回放。四组均验证安装包使两个 `@GuiSync`
+字段保持私有且可写。重命名器仅验证同步字段，未跑完交互改名流程。教程只在客户端启用；若专服需要这些容器修复，须装本附属。
+
+星图未接入。图形验收为 Linux x64 / llvmpipe、空音频后端，不代表覆盖所有整合包。上游 tick 分析仪的尾随 payload 警告不在本次修复范围。
+
+[报告与环境](docs/verification/development-0.4.1/summary.json) ·
+[原生样板修改器](docs/verification/development-0.4.1/client-with-ponder/screenshots/native-controls-pattern_modifier.png) ·
+[资源类型选择](docs/verification/development-0.4.1/client-with-ponder/screenshots/operation-key_types-0-zh_cn.png)
+
+## 历史发行：0.4.0（完整 GUI 覆盖与布局适配）
 
 日期：2026-11-10。Minecraft 1.12.2 / **Cleanroom 0.4.0 正式版（无 -alpha）** / Java 25.0.5。生产包 `ae2s-ponder-legacy-0.4.0.jar`；SHA-256：`b84391e619975b69c429bfa2712e33b106a1ce2b1b98d39ebc81c88e1970f88b`。
 

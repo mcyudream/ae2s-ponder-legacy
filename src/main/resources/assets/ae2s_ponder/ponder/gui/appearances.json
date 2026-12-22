@@ -1772,20 +1772,20 @@
       },
       "encodePattern": {
         "kind": "button",
-        "x": 147,
-        "y": 106,
-        "width": 16,
-        "height": 16,
+        "x": 141,
+        "y": 111,
+        "width": 12,
+        "height": 12,
         "icon": "WHITE_ARROW_DOWN",
         "label": "",
         "text": ""
       },
       "uploadPattern": {
         "kind": "button",
-        "x": 165,
+        "x": 157,
         "y": 111,
-        "width": 8,
-        "height": 8,
+        "width": 12,
+        "height": 12,
         "icon": "ARROW_UP",
         "label": "",
         "text": ""
@@ -2376,20 +2376,20 @@
       },
       "encodePattern": {
         "kind": "button",
-        "x": 147,
-        "y": 106,
-        "width": 16,
-        "height": 16,
+        "x": 141,
+        "y": 111,
+        "width": 12,
+        "height": 12,
         "icon": "WHITE_ARROW_DOWN",
         "label": "",
         "text": ""
       },
       "uploadPattern": {
         "kind": "button",
-        "x": 165,
+        "x": 157,
         "y": 111,
-        "width": 8,
-        "height": 8,
+        "width": 12,
+        "height": 12,
         "icon": "ARROW_UP",
         "label": "",
         "text": ""
@@ -16509,20 +16509,20 @@
       },
       "encodePattern": {
         "kind": "button",
-        "x": 156,
-        "y": 137,
-        "width": 16,
-        "height": 16,
+        "x": 150,
+        "y": 142,
+        "width": 12,
+        "height": 12,
         "icon": "WHITE_ARROW_DOWN",
         "label": "",
         "text": ""
       },
       "uploadPattern": {
         "kind": "button",
-        "x": 174,
+        "x": 166,
         "y": 142,
-        "width": 8,
-        "height": 8,
+        "width": 12,
+        "height": 12,
         "icon": "ARROW_UP",
         "label": "",
         "text": ""
@@ -23147,8 +23147,8 @@
     "texture": "ae2:textures/guis/renamer.png"
   },
   "output_sides": {
-    "width": 176,
-    "height": 125,
+    "width": 93,
+    "height": 92,
     "x": 4,
     "y": 9,
     "style": "/screens/output_sides.json",
@@ -23156,7 +23156,7 @@
     "widgets": {
       "returnToParent": {
         "kind": "button",
-        "x": 152,
+        "x": 69,
         "y": -5,
         "width": 20,
         "height": 20,
@@ -23166,18 +23166,18 @@
       },
       "clear": {
         "kind": "button",
-        "x": 128,
-        "y": -5,
-        "width": 20,
-        "height": 20,
+        "x": 78,
+        "y": 72,
+        "width": 8,
+        "height": 8,
         "icon": "CLEAR",
         "label": "PatternModifierClear",
         "text": ""
       },
       "side_top": {
         "kind": "button",
-        "x": 80,
-        "y": 26,
+        "x": 38,
+        "y": 16,
         "width": 16,
         "height": 16,
         "icon": "OUTPUT_SIDE_CONFIG",
@@ -23186,8 +23186,8 @@
       },
       "side_left": {
         "kind": "button",
-        "x": 54,
-        "y": 50,
+        "x": 58,
+        "y": 38,
         "width": 16,
         "height": 16,
         "icon": "OUTPUT_SIDE_CONFIG",
@@ -23196,8 +23196,8 @@
       },
       "side_front": {
         "kind": "button",
-        "x": 80,
-        "y": 50,
+        "x": 38,
+        "y": 38,
         "width": 16,
         "height": 16,
         "icon": "OUTPUT_SIDE_CONFIG",
@@ -23206,8 +23206,8 @@
       },
       "side_right": {
         "kind": "button",
-        "x": 106,
-        "y": 50,
+        "x": 18,
+        "y": 38,
         "width": 16,
         "height": 16,
         "icon": "OUTPUT_SIDE_CONFIG",
@@ -23216,8 +23216,8 @@
       },
       "side_bottom": {
         "kind": "button",
-        "x": 80,
-        "y": 74,
+        "x": 38,
+        "y": 60,
         "width": 16,
         "height": 16,
         "icon": "OUTPUT_SIDE_CONFIG",
@@ -23226,8 +23226,8 @@
       },
       "side_back": {
         "kind": "button",
-        "x": 80,
-        "y": 98,
+        "x": 58,
+        "y": 60,
         "width": 16,
         "height": 16,
         "icon": "OUTPUT_SIDE_CONFIG",
@@ -23238,7 +23238,7 @@
     "toolbar": [],
     "upgrades": 0,
     "slots": {},
-    "texture": "ae2:textures/guis/priority.png"
+    "texture": "ae2:textures/guis/output_sides.png"
   },
   "work_interval": {
     "width": 176,
@@ -23475,7 +23475,7 @@
       "syncWithExternalCheckbox": {
         "kind": "checkbox",
         "x": 10,
-        "y": 111,
+        "y": 133,
         "width": 150,
         "height": 16,
         "icon": "",
@@ -23504,7 +23504,7 @@
   },
   "key_types": {
     "width": 200,
-    "height": 160,
+    "height": 66,
     "x": 4,
     "y": 9,
     "style": "/screens/key_type_selection.json",
@@ -23524,8 +23524,8 @@
         "kind": "keytypes",
         "x": 10,
         "y": 20,
-        "width": 150,
-        "height": 64,
+        "width": 160,
+        "height": 40,
         "icon": "",
         "label": "",
         "text": ""

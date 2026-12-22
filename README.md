@@ -7,18 +7,18 @@
 
 为 **Applied Energistics 2 Supergiant（应用能源 2 超巨星，AE2S）** 制作的独立思索附属模组，由 **yudream** 编写。通过 **109 篇中英文教程（108 个动画与静态双展示教程、1 篇排障索引）**，包括 **84 套 GUI 操作教程、78 种原生界面类型**，覆盖 ME 网络、存储、自动化、材料制备及进阶网络。
 
-**当前开发版本：0.4.0（main CI）。运行基线：Minecraft 1.12.2 / Cleanroom 0.4.0 正式版（不带 `-alpha`）/ Java 25。**
+**当前适配版本：0.4.1。运行基线：Minecraft 1.12.2 / Cleanroom 0.4.0 正式版（不带 `-alpha`）/ Java 25。**
 
 ## 下载与安装
 
 1. 准备 **Minecraft 1.12.2、Cleanroom 0.4.0 正式版、Java 25**。
-2. 安装 [AE2S / Supergiant 1.1.0](https://github.com/FormlessDragon/Applied-Energistics-2-Supergiant/releases/tag/v1.1.0)。请下载普通安装 jar。
+2. 安装 [AE2S / Supergiant 1.2.6](https://github.com/FormlessDragon/Applied-Energistics-2-Supergiant/releases/tag/v1.2.6)。请下载普通安装 jar。
 3. 观看本版教程另需 **Ponder Legacy 1.7.1 或更新版本**，当前从 [Ponder main CI](https://github.com/mcyudream/ponder-legacy/actions/workflows/ci.yml) 下载 `release-assets`。CraftTweaker、GuideME 和 Mouse Tweaks 均无需安装。
-4. 从 [本项目 main CI](https://github.com/mcyudream/ae2s-ponder-legacy/actions/workflows/ci.yml) 的 `release-assets` 下载 `ae2s-ponder-legacy-0.4.0.jar`，放入客户端的 `mods/`，替换本项目旧 jar。正式发行仍以 [GitHub Releases](https://github.com/mcyudream/ae2s-ponder-legacy/releases) 为准。
+4. 用 `ae2s-ponder-legacy-0.4.1.jar` 替换客户端 `mods/` 中的旧版附属。远程发行以 [GitHub Releases](https://github.com/mcyudream/ae2s-ponder-legacy/releases) 为准。
 
 `-sources.jar` 供开发使用；`-mcp.jar` 和验证模组不作为安装文件发布。Ponder 与 AE2S 独立安装，均未打入本附属。
 
-本附属只需装在客户端。**Ponder 为可选依赖**：未安装时正常启动并进入世界，教程入口停用。本版使用独立构建的 **Ponder Legacy 1.7.1** 安装包验收，具体哈希见 [验收记录](LEGACY-VERIFICATION.md)。加载器验收基线为正式 **Cleanroom 0.4.0**，与 `0.4.0-alpha` 分别记录。
+观看教程只需在客户端安装。**如果专服也需要样板修改器或重命名器的同步修复，专服的 `mods/` 也须安装本附属**。两端均可不装 Ponder；不装时教程入口停用，容器修复仍生效。Ponder 验收使用独立的 **Ponder Legacy 1.7.1**，具体哈希见 [验收记录](LEGACY-VERIFICATION.md)。
 
 ## GUI 绘制修复
 
@@ -28,7 +28,7 @@
 
 ## 升级
 
-0.4.0 将共享 GUI 教程从 8 套扩展到 84 套，覆盖当前 AE2S 1.1.0 中 78 种可用界面类型。使用 Ponder 1.7.1 的时间轴 GUI API；已安装 Ponder 时需同步升级至 1.7.1 或更新版本。未安装 Ponder 仍可正常进入游戏。
+0.4.1 重新按 **AE2S 1.2.6** 生成布局，保留 84 套 GUI 教程。资源类型选择页按演示行数计算高度；新加入的星图 (`GuiStarmap`) 使用专有渲染方式，尚无教程。样板修改器和重命名器的两个 `@GuiSync` 字段现可同步。使用 Ponder 1.7.1 的时间轴 GUI API。继续使用旧 AE2S 1.1.0 时，应保留历史附属 0.4.0。
 
 历史 0.2.0 同装新版 FTB Quests 时，请使用 **Ponder Legacy 1.5.1 或更新版本**。1.5.0 与声明 `after:ponder-legacy` 的 FTBQ 会形成双向加载顺序循环；该问题由 Ponder 1.5.1 修复，**历史附属 0.2.0 无需更新**。联合安装的正式 Cleanroom 0.4.0 报告见 [Ponder 补丁验收](https://github.com/mcyudream/ponder-legacy/blob/v1.5.1/docs/verification/release-1.5.1-cleanroom-0.4.0/summary.json)。
 
@@ -47,9 +47,9 @@
 - 支持关键帧与回放；静态页可搜索、滚动和旋转 3D 场景，F7 编辑 Markdown。
 - 教程结构可投影到世界；材料按钮检查背包，清单可钉在 HUD／背包并拖拽保存位置。
 
-## 0.4.0：完整 GUI 覆盖目录
+## GUI 教程目录
 
-84 套操作教程分为基础 16、存储与自动化 31、合成 25、网络 12。每套都有独立的物品关联、动画／静态页面和演示卡片，原有机器教程也同步加入相关 GUI 片段。
+84 套操作教程分为基础 16、存储与自动化 31、合成 25、网络 12。每套都有独立的物品关联、动画／静态页面和演示卡片，原有机器教程也同步加入相关 GUI 片段。覆盖 79 种原生界面中的 78 种，不包括星图。
 
 - 存储与加工：ME 箱子、驱动器、元件工作台／限制、IO 端口、物质聚合器、水晶装配器、装罐器、原料缓存器、振动仓与分子装配室。
 - 自动化：普通及矿词／模组／精确／阈值／库存／高级 IO 总线、成形／破坏面板、三类发信器、备货数量、优先级、输出面与工作间隔。
@@ -95,7 +95,7 @@
 | 处理样板 | 编码铁矿石 → 铁锭、熔炉各面、燃料和成品回收 | 处理样板、样板供应器、输入总线 |
 | ME P2P 隧道 | 独立承载网、石英纤维供电、内存卡保存与绑定 | ME P2P 隧道、内存卡 |
 
-结构使用 AE2S 1.1.0 的真实方块与 multipart 部件，在 Ponder 虚拟世界中编排流程和动画。讲解包含供电、存储、频道及操作顺序；虚拟世界中的动画不代表执行了完整的 ME 自动合成任务。
+结构使用 AE2S 的真实方块与 multipart 部件，在 Ponder 虚拟世界中编排流程和动画。讲解包含供电、存储、频道及操作顺序；虚拟世界中的动画不代表执行了完整的 ME 自动合成任务。
 
 ## 新增 17 篇 Markdown 教程
 
@@ -108,7 +108,7 @@
 | 网络 | 子网络、无线终端、量子桥、空间 IO、监视器与网络工具 |
 | 排障 | 供电、频道、过滤、容量、处理样板与回收检查索引（静态页） |
 
-按官方 AE2 GuideME 的主题补全，使用原创中英文讲解，并按 **AE2S 1.1.0** 的真实注册、配方与操作重写。例如无线终端在访问点界面配对，量子桥两端没有直连线缆绕过桥。现代版的配方和专有 API 不直接照搬。
+按官方 AE2 GuideME 的主题补全，使用原创中英文讲解，并按 AE2S 的注册、配方与操作重写。例如无线终端在访问点界面配对，量子桥两端没有直连线缆绕过桥。现代版的配方和专有 API 不直接照搬。
 
 源码位于 `assets/ae2s_ponder/ponder/guides/`；一份 Markdown 编排讲解、步骤动作和静态快照。`<GuideOnly>` 支持参数与排障补充，`<AnimationOnly>` 支持动画特化。生成工具 `tools/generate-guides.py`、`tools/generate-structures.py` 可重复检查资源。
 
@@ -122,15 +122,15 @@
 | 客户端，未安装 Ponder | 正常进入世界，教程入口停用 |
 | 专用服务器，安装／未安装 Ponder | 到达服务器启动完成事件，客户端代码隔离 |
 
-教程入口和渲染保持客户端隔离。包内包含仅用于正式 0.4.0 物理专服的 Kirino 模组发现兼容修复；服务端仍无需安装本附属。
+教程入口和渲染保持客户端隔离。包内包含仅用于正式 0.4.0 物理专服的 Kirino 模组发现兼容修复；只在装有兼容修复的专服生效，不会由客户端传给服务器。
 
-- 支持目标为 **AE2S / Supergiant 1.1.0**，实际 loader ID 为 `ae2`；不声明原版 AE2 1.12.2、AE2UEL 或现代官方 Ponder 的二进制兼容。
+- 支持目标为 **AE2S / Supergiant 1.2.6**，实际 loader ID 为 `ae2`；不声明原版 AE2 1.12.2、AE2UEL 或现代官方 Ponder 的二进制兼容。
 - 频道数值按默认配置讲解；整合包更改配置后可能不同。
 - 高级内存卡与请求器已提供独立 GUI 教程。P2P 频率、角色与连接检查使用同一组教程；外部 Mod 自带界面不自动计入 AE2S 覆盖数量。
 - 验收范围及图形环境见记录；没有覆盖任意整合包、硬件或音频输出。
 - [早期 0.4.0-alpha 验证档案](docs/VERIFICATION.md) 保留当时的安装包与失败记录，不能替代正式版验收。
 
-本次对其他已发布 1.12.2 模组的依赖范围检查见 [巡检记录](docs/DEPENDENCY-AUDIT-2026-11-05.md)。
+其他 1.12.2 模组的历史依赖范围见 [2026-11-05 巡检记录](docs/DEPENDENCY-AUDIT-2026-11-05.md)。
 
 ## 构建与 CI 发布
 
@@ -147,7 +147,7 @@ python3 tools/prepare_release.py
 
 编译 SDK 使用 Cleanroom `0.7.14-alpha` userdev；实际最低加载器声明与生产验收基线为 **0.4.0 正式版**。SDK 上的运行结果不替代基线验收。
 
-GitHub Actions 在 push / PR 时构建、检查 108 个结构、109 篇双语教程、84 套 GUI 及语言资源，核对安装包 SHA-256 与四种正式基线报告，再生成归档。后续明确发布与包内版本一致的标签时，CI 才创建 GitHub Release，上传安装 jar、源码 jar 和 `SHA256SUMS`。本次仅提交 main；[0.4.0 更新说明](docs/releases/0.4.0.md)。
+GitHub Actions 在 push / PR 时构建、检查 108 个结构、109 篇双语教程、84 套 GUI 及语言资源，核对安装包 SHA-256 与四种正式基线报告，再生成归档。明确发布与包内版本一致的标签时，CI 才创建 GitHub Release、上传安装 jar、源码 jar 和 `SHA256SUMS`。[0.4.1 更新说明](docs/releases/0.4.1.md)。
 
 ### 开发验证
 

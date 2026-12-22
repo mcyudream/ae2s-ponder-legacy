@@ -5,6 +5,7 @@ import argparse, json, re
 from guide_content import NEW, LEGACY, CATEGORIES
 ROOT=Path(__file__).resolve().parents[1]
 ASSETS=ROOT/'src/main/resources/assets/ae2s_ponder'
+AE2S_VERSION=json.loads((ROOT/'dependency-lock.json').read_text())['ae2s']['version']
 GUI_SEGMENTS={
     ('processors',0):'inscriber',('processors',2):'output_sides',('processors',3):'pattern_processing',
     ('interfaces',1):'interface',('interfaces',2):'stock_amount',
@@ -86,7 +87,7 @@ def files():
             result[f'ponder/guides/{code}/{id}.md']=page
         title='Tutorial Index and Troubleshooting' if l==0 else '教程索引与故障排查'
         page=f'---\nid: ae2s_ponder:troubleshooting\ntitle: {title}\nitem_ids: [ae2:network_tool]\npresentation: guide\n---\n# {title}\n\n'
-        page+=('These tutorials target AE2S / Supergiant 1.1.0 on Minecraft 1.12.2 / Cleanroom. Resource recipes and channel settings may be changed by the modpack.\n' if l==0 else '本教程面向 Minecraft 1.12.2 / Cleanroom 的 AE2S / Supergiant 1.1.0，资源配方与频道设置可被整合包改动。\n')
+        page+=(f'These tutorials target AE2S / Supergiant {AE2S_VERSION} on Minecraft 1.12.2 / Cleanroom. Resource recipes and channel settings may be changed by the modpack.\n' if l==0 else f'本教程面向 Minecraft 1.12.2 / Cleanroom 的 AE2S / Supergiant {AE2S_VERSION}，资源配方与频道设置可被整合包改动。\n')
         for category,names in CATEGORIES.items():
             page+='\n## '+names[l]+'\n\n'
             for id,(cat,components,prefix) in LEGACY.items():

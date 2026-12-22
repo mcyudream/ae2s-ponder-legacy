@@ -35,7 +35,7 @@ Connect the Wireless Access Point to the network that owns your storage. Confirm
 
 ## Pair through its slot
 
-Open the access point. Insert the wireless terminal in its link input slot, then take the paired item from the output slot. AE2S 1.1.0 pairs through this GUI.
+Open the access point. Insert the wireless terminal in its link input slot, then take the paired item from the output slot.
 
 ```ponder
 [

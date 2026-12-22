@@ -29,7 +29,7 @@ public final class PonderAE2SPlugin implements PonderPlugin {
             for (String component : lesson.components()) {
                 ResourceLocation item = ae2(component);
                 if (!Item.REGISTRY.containsKey(item))
-                    throw new IllegalStateException("Missing AE2S 1.1.0 tutorial item: " + item);
+                    throw new IllegalStateException("Missing AE2S tutorial item: " + item);
                 helper.addStoryBoard(item, id(lesson.id), lesson.board, id(lesson.category))
                     .identifiedBy(id(lesson.id));
             }

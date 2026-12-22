@@ -1,6 +1,6 @@
 # AE2S GUI 教程
 
-本附属面向 AE2S / Supergiant 1.1.0，使用 Ponder Legacy 1.7.1。只在客户端检测到 Ponder 后注册兼容插件；GUI 适配器只读取状态。
+本附属面向 AE2S / Supergiant 1.2.6，使用 Ponder Legacy 1.7.1。只在客户端检测到 Ponder 后注册兼容插件；GUI 适配器只读取状态。
 
 ## 一份定义，三种使用方式
 

@@ -36,6 +36,8 @@ LABELS = dict(start='Start', cancel='Cancel', save='Set', next='Next', selectCpu
               replan='CraftErrorReplan', retry='CraftErrorRetry', set='Set',
               resetDefaults='NumberEntryButtonSettingsReset', magnetSettingsButton='WirelessMagnetConfigure', release='ResetRestriction')
 LABELS.update(replace='PatternModifierReplaceButton',clear='PatternModifierClear')
+KEY_TYPE_PADDING = 6
+KEY_TYPE_DEMO_ROWS_HEIGHT = 2 * (14 + KEY_TYPE_PADDING)
 
 
 def inherited(name):
@@ -81,6 +83,10 @@ def appearance(layouts, row, lesson):
     if cls == 'GuiPEATerm': width, height = 213, 282
     if cls == 'GuiAdvancedMemoryCard': width, height = 256, 196
     if cls == 'GuiCraftingTree': width, height = 256, 220
+    if cls == 'GuiKeyTypeSelection':
+        # The 1.2.6 style uses a height of 0 until the live widget populates its key types.
+        # The demo renders AE2S's two built-in types without constructing the native screen.
+        height = style['widgets']['keytypes']['top'] + KEY_TYPE_DEMO_ROWS_HEIGHT + KEY_TYPE_PADDING
     widgets, toolbar = inherited(cls)
     if cls == 'GuiTerminalSettings': toolbar = ['COG', 'TERMINAL_SEARCH_SETTINGS', 'WIRELESS_SETTINGS_PAGE']
     if cls in ('GuiPatternAccessTerm','GuiPEATerm'): toolbar = ['TERMINAL_STYLE_SMALL','COG','PATTERN_TERMINAL_VISIBLE']
@@ -114,7 +120,7 @@ def appearance(layouts, row, lesson):
         elif key in ('progressBar','generationRateBar'): kind = 'progress'; w, h = 6, 18
         elif key.startswith('modePanel'): kind = 'encoding'; w, h = 124, 66
         elif key == 'entryList': kind = 'memory'; w, h = 229, 132
-        elif key == 'keytypes': kind = 'keytypes'; w, h = 150, 64
+        elif key == 'keytypes': kind = 'keytypes'; h = KEY_TYPE_DEMO_ROWS_HEIGHT
         elif key == 'viewCells': kind = 'viewcells'; w, h = 24, 102
         elif key == 'linkPanel':
             kind = 'panel'; w, h = style['images'][key]['srcRect'][2:4]

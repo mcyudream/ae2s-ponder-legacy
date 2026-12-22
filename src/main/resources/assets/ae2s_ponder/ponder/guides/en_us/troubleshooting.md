@@ -6,7 +6,7 @@ presentation: guide
 ---
 # Tutorial Index and Troubleshooting
 
-These tutorials target AE2S / Supergiant 1.1.0 on Minecraft 1.12.2 / Cleanroom. Resource recipes and channel settings may be changed by the modpack.
+These tutorials target AE2S / Supergiant 1.2.6 on Minecraft 1.12.2 / Cleanroom. Resource recipes and channel settings may be changed by the modpack.
 
 ## Basics
 

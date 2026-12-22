@@ -22,7 +22,7 @@
 
 - Minecraft 1.12.2，官方 Cleanroom `0.4.0-alpha` universal。
 - Java `25.0.5+8`，Linux x64，1280 × 720；实际创建 OpenGL 4.5 上下文。
-- AE2S `1.1.0`：官方安装 jar，SHA-256 与 `dependency-lock.json` 一致。
+- AE2S `1.1.0`：官方安装 jar，SHA-256 见该次 `runtime.json`；这不是当前版本的依赖锁。
 - 本工作区 Ponder `1.4.0-cleanroom-alpha.1`：SRG 安装 jar，包含本次两项修正。
 - CraftTweaker `4.1.20.698`：外部安装 jar，SHA-256 固定。
 - 验证程序为单独重映射到 SRG 的开发模组，未包含在发布包中。

@@ -1,8 +1,14 @@
 package dev.yudream.ae2sponder.dev;
 
+import ae2.container.guisync.GuiSync;
+import ae2.container.implementations.ContainerPatternModifier;
+import ae2.container.implementations.ContainerRenamer;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import java.lang.invoke.MethodHandles;
+import java.lang.invoke.VarHandle;
+import java.lang.reflect.Modifier;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import net.minecraftforge.fml.common.FMLCommonHandler;
@@ -29,6 +35,7 @@ public final class VerificationMod {
         var checks = new JsonArray();
         if (!Loader.isModLoaded("ae2")) throw new IllegalStateException("AE2S missing on dedicated server");
         verifyCleanroom();
+        verifyGuiSyncFields(checks);
         checks.add("Actual Cleanroom " + cleanroomVersion() + " matches the configured verification baseline");
         checks.add("Dedicated server reached FMLServerStarted with AE2S and tutorial addon installed");
         checks.add("Ponder present: " + Loader.isModLoaded("ponder-legacy"));
@@ -73,6 +80,23 @@ public final class VerificationMod {
         if (FMLCommonHandler.instance().getSide().isClient())
             verifyModVersion("ae2s-ponder-legacy", "ae2sponder.expectedAddon");
         verifyModVersion("ponder-legacy", "ae2sponder.expectedPonder");
+    }
+
+    static void verifyGuiSyncFields(JsonArray checks) throws ReflectiveOperationException {
+        // Exercise the packaged FMLAT on both sides, including the renamer, which has no native fixture.
+        if (!Boolean.getBoolean("ae2sponder.packaged")) return;
+        verifyGuiSyncField(ContainerPatternModifier.class, "providerInventoryAvailable");
+        verifyGuiSyncField(ContainerRenamer.class, "initialNameReady");
+        checks.add("Pattern modifier and renamer @GuiSync flags remain private and accept VarHandle writes");
+    }
+
+    private static void verifyGuiSyncField(Class<?> container, String name) throws ReflectiveOperationException {
+        var field = container.getDeclaredField(name);
+        var lookup = MethodHandles.privateLookupIn(container, MethodHandles.lookup());
+        if (!field.isAnnotationPresent(GuiSync.class) || !Modifier.isPrivate(field.getModifiers())
+                || !lookup.unreflectVarHandle(field).isAccessModeSupported(VarHandle.AccessMode.SET)) {
+            throw new IllegalStateException("Expected a writable private @GuiSync field: " + field);
+        }
     }
 
     private static void verifyModVersion(String modId, String property) {

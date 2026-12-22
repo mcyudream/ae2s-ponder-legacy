@@ -14,15 +14,15 @@
   "original_authors": "yudream (original addon)",
   "original_repository": "https://github.com/mcyudream/ae2s-ponder-legacy",
   "verification_document": "LEGACY-VERIFICATION.md",
-  "verified_jar_sha256": "b84391e619975b69c429bfa2712e33b106a1ce2b1b98d39ebc81c88e1970f88b",
-  "verified_main_source_sha256": "b51195d1a2ce51151d5ac965f9d6e415e45d2853d93dd009fd2af60a35659199",
-  "release_tag": "v0.4.0",
+  "verified_jar_sha256": "433c56e3a33394ec3acb93d88628e487b697eee051ff50fc3748d1776d507209",
+  "verified_main_source_sha256": "5d4fa6f2169f472a63c6f49e888fac47bf646caf4ca2325b312b658eef27c47d",
+  "release_tag": "v0.4.1",
   "verified_ponder_release_sha256": "923cb6653eee53c96e4fbd9ac871c897cb151b91b3e0759c40ed4687611c6dd4",
   "previous_verification": {
-    "release_tag": "v0.3.0",
-    "verified_jar_sha256": "c134dd24dff406d417e9d631f17c9a03bf68e6e5a902d6ca379608949c7080a3",
-    "verified_ponder_release_sha256": "86e072acb375b28dd68051c87ae2c752a6e9df81794e8da701fb641943f35041",
-    "verification_directory": "docs/verification/development-0.3.0"
+    "release_tag": "v0.4.0",
+    "verified_jar_sha256": "b84391e619975b69c429bfa2712e33b106a1ce2b1b98d39ebc81c88e1970f88b",
+    "verified_ponder_release_sha256": "923cb6653eee53c96e4fbd9ac871c897cb151b91b3e0759c40ed4687611c6dd4",
+    "verification_directory": "docs/verification/development-0.4.0"
   },
-  "verification_directory": "docs/verification/development-0.4.0"
+  "verification_directory": "docs/verification/development-0.4.1"
 }

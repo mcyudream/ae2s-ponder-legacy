@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "scenario": "full",
+  "cleanroom": "0.4.0",
+  "java": "25.0.5",
+  "artifacts": "installation",
+  "ae2s": "1.2.6",
+  "ponder": false,
+  "addonEnabled": true,
+  "addonVersion": "0.4.1",
+  "checks": [
+    "Pattern modifier and renamer @GuiSync flags remain private and accept VarHandle writes",
+    "Actual Cleanroom 0.4.0 matches the configured verification baseline",
+    "FML discovers AE2S and the tutorial addon",
+    "Actual pinned AE2S loaded",
+    "Client and integrated server enter a world",
+    "World starts with AE2S Ponder installed and no Ponder runtime"
+  ]
+}

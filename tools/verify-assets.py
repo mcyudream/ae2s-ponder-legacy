@@ -2,6 +2,7 @@
 """Check shipped structure reproducibility and every narration/translation reference."""
 from pathlib import Path
 import re
+import json
 import subprocess
 import sys
 
@@ -31,17 +32,25 @@ for scene_id in scene_ids:
     assert (root / f"src/main/resources/assets/ae2s_ponder/ponder/{scene_id}.nbt").is_file()
 assert len(scene_ids) == len(set(scene_ids))
 subprocess.run([sys.executable, str(root / "tools/generate-guides.py"), "--check"], check=True)
-import json
 index = json.loads((root / "src/main/resources/assets/ae2s_ponder/ponder/guides/index.json").read_text())["pages"]
 coverage=json.loads((root / 'src/main/resources/assets/ae2s_ponder/ponder/gui/coverage.json').read_text())
 assert len(index)==25+len(coverage['lessons']) and len(set(index))==len(index)
 guis=root/'src/main/resources/assets/ae2s_ponder/ponder/gui'
 gui_index=json.loads((guis/'index.json').read_text())['tutorials']
+appearances=json.loads((guis/'appearances.json').read_text())
 assert len(gui_index)==len(coverage['lessons']) and len(set(gui_index))==len(gui_index)
+assert set(appearances) == {row['id'] for row in coverage['lessons']}
 covered={row['screen'] for row in coverage['lessons']}
-assert set(coverage['native_screens'])==covered, 'Catalog must describe every concrete native AE2S screen'
+lock = json.loads((root / 'dependency-lock.json').read_text())['ae2s']
+assert (coverage['ae2s'], coverage['runtime_sha256']) == (lock['version'], lock['runtime']['sha256'])
+excluded = set(coverage['unsupported_screens'])
+assert covered.isdisjoint(excluded) and covered | excluded == set(coverage['native_screens']), 'Catalog must account for every native AE2S screen'
 for row in coverage['lessons']:
     data=json.loads((guis/(row['id']+'.json')).read_text())
+    appearance = appearances[row['id']]
+    assert min(appearance['width'], appearance['height']) > 0, 'Empty demo background: ' + row['id']
+    for name, widget in appearance['widgets'].items():
+        assert min(widget['width'], widget['height']) > 0, f'Empty demo widget: {row["id"]}:{name}'
     assert data['id'] in gui_index and data['screen']==row['screen']
     assert data['adapter']=='ae2s' and len(data['steps'])>=2
     for target in data['targets'].values():

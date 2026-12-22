@@ -43,11 +43,11 @@
       "count": 0
     },
     "widget.encodePattern": {
-      "type": "button",
-      "x": 179,
-      "y": 141,
-      "width": 16,
-      "height": 16,
+      "type": "region",
+      "x": 173,
+      "y": 146,
+      "width": 12,
+      "height": 12,
       "label": "@ae2s_ponder.gui.pea_terminal.target.widget.encodePattern",
       "item": "",
       "count": 0

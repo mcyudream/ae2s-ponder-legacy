@@ -9,15 +9,15 @@
   "screen": "ae2.client.gui.implementations.GuiKeyTypeSelection",
   "adapter": "ae2s",
   "width": 208,
-  "height": 173,
+  "height": 79,
   "texture": "",
   "targets": {
     "widget.keytypes": {
       "type": "region",
       "x": 14,
       "y": 29,
-      "width": 150,
-      "height": 64,
+      "width": 160,
+      "height": 40,
       "label": "@ae2s_ponder.gui.key_types.target.widget.keytypes",
       "item": "",
       "count": 0

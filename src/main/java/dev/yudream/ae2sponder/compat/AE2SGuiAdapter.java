@@ -20,7 +20,7 @@ import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.GuiTextField;
 import net.minecraft.inventory.Slot;
 
-/** AE2S 1.1.0 semantic slots and widgets. All reads stay on the client; no container actions are sent. */
+/** AE2S semantic slots and widgets. All reads stay on the client; no container actions are sent. */
 public final class AE2SGuiAdapter implements GuiTutorialAdapter {
     private final StandardGuiAdapter generic = new StandardGuiAdapter();
     private final AE2SGuiCatalog catalog = new AE2SGuiCatalog();

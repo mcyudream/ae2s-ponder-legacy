@@ -60,9 +60,10 @@ public final class ClientVerification extends VerificationMod.CommonVerification
                 case 0:
                     if (!(mc.currentScreen instanceof GuiMainMenu)) return;
                     VerificationMod.verifyCleanroom();
+                    VerificationMod.verifyGuiSyncFields(checks);
                     check(true, "Actual Cleanroom " + VerificationMod.cleanroomVersion() + " matches the configured verification baseline");
                     check(Loader.isModLoaded("ae2s-ponder-legacy") && Loader.isModLoaded("ae2"), "FML discovers AE2S and the tutorial addon");
-                    check("1.1.0".equals(Loader.instance().getIndexedModList().get("ae2").getVersion()), "Actual AE2S 1.1.0 loaded");
+                    check(dev.yudream.ae2sponder.AE2SPonder.AE2S_VERSION.equals(Loader.instance().getIndexedModList().get("ae2").getVersion()), "Actual pinned AE2S loaded");
                     var settings = new WorldSettings(1729, GameType.CREATIVE, false, false, WorldType.FLAT);
                     settings.setGeneratorOptions("3;minecraft:bedrock,2*minecraft:dirt,minecraft:grass;1;");
                     settings.enableCommands();

@@ -1,4 +1,4 @@
-"""Original bilingual lessons, adapted from official AE2 GuideME topics to AE2S 1.1.0.
+"""Original bilingual lessons, adapted from official AE2 GuideME topics to AE2S.
 
 Each lesson is one Markdown source per language, compiled by Ponder for both presentations.
 Fields: topic, category, components, (English title, Chinese title), official reference,
@@ -43,7 +43,7 @@ NEW = [
 ('Verify the result','核对转移结果','Remove the output cell and inspect both its tooltip and terminal inventory. Filters or a full destination can stop progress. Never discard a source cell until you have verified its contents were transferred.','取出输出元件，检查元件提示与终端库存。过滤或目标已满都可能让传输停止，确认内容已转移前不要丢弃源元件。',[3,1,3])]),
 ('wireless','networks',['wireless_access_point','wireless_terminal','wireless_crafting_terminal','wireless_booster'],('Wireless Terminal Pairing','无线终端配对与供能'),'items-blocks-machines/wireless_terminals.md',[
 ('Connect an access point','连接无线访问点','Connect the Wireless Access Point to the network that owns your storage. Confirm power and channels before pairing a terminal. An access point does not merge independent networks.','将无线访问点接入拥有目标存储的网络，配对前确认供电与频道正常。无线访问点不会自动合并彼此独立的网络。',[4,1,2]),
-('Pair through its slot','通过槽位配对','Open the access point. Insert the wireless terminal in its link input slot, then take the paired item from the output slot. AE2S 1.1.0 pairs through this GUI.','打开无线访问点，将无线终端放入配对输入槽，再从输出槽取出已配对的终端。AE2S 1.1.0 使用这个界面完成配对。',[4,1,2]),
+('Pair through its slot','通过槽位配对','Open the access point. Insert the wireless terminal in its link input slot, then take the paired item from the output slot.','打开无线访问点，将无线终端放入配对输入槽，再从输出槽取出已配对的终端。',[4,1,2]),
 ('Charge and stay in range','充电并保持在覆盖范围内','Charge the terminal with a Charger or another supported charging method. Open it within access-point range. Range boosters increase coverage and power use; they do not give unlimited range.','用充能器或其他支持的方式给终端充电，并在访问点覆盖范围内打开。无线增程器会同时提高覆盖与耗电，不代表无限距离。',[5,1,2]),
 ('Diagnose disconnection','排查无法连接','Check the terminal charge, its linked access point, current dimension, distance, and loaded chunks. Moving or removing the bound access point can require pairing again.','检查终端电量、绑定访问点、当前维度、距离和区块加载状态。移动或拆除绑定的访问点后，可能需要重新配对。',[3,1,3])]),
 ('quantum_bridge','networks',['quantum_ring','quantum_link','quantum_entangled_singularity','singularity'],('Quantum Network Bridge','量子网络桥'),'items-blocks-machines/quantum_bridge.md',[

@@ -6,7 +6,7 @@ presentation: guide
 ---
 # 教程索引与故障排查
 
-本教程面向 Minecraft 1.12.2 / Cleanroom 的 AE2S / Supergiant 1.1.0，资源配方与频道设置可被整合包改动。
+本教程面向 Minecraft 1.12.2 / Cleanroom 的 AE2S / Supergiant 1.2.6，资源配方与频道设置可被整合包改动。
 
 ## 基础入门
 
